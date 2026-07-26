@@ -1,0 +1,39 @@
+# Smart Vehicle Line Crossing Detection & Automatic Recording System
+# Python 3.11+
+
+# Computer Vision
+opencv-python>=4.8.0
+opencv-contrib-python>=4.8.0
+
+# AI Model
+ultralytics>=8.0.0
+
+# Detection & Tracking
+supervision>=0.19.0
+
+# Backend
+flask>=3.0.0
+flask-cors>=4.0.0
+
+# Dashboard
+streamlit>=1.29.0
+
+# Visualization
+plotly>=5.18.0
+
+# Data Processing
+numpy>=1.24.0
+pandas>=2.1.0
+
+# Reports
+openpyxl>=3.1.0
+fpdf2>=2.7.0
+
+# Utilities
+Pillow>=10.0.0
+loguru>=0.7.0
+python-dotenv>=1.0.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0

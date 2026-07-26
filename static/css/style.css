@@ -1,0 +1,231 @@
+/* ============================================================
+   Vehicle Line Crossing Dashboard — Stylesheet
+   ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0f1923;
+    color: #e0e0e0;
+    min-height: 100vh;
+}
+
+/* ---- Header ---- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
+    background: #1a2733;
+    border-bottom: 2px solid #00e676;
+}
+
+header h1 {
+    font-size: 20px;
+    color: #ffffff;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.status-dot.running {
+    background: #00e676;
+    box-shadow: 0 0 8px #00e676;
+}
+
+.status-dot.stopped {
+    background: #ff5252;
+}
+
+#status-text {
+    font-size: 14px;
+    color: #aaa;
+}
+
+button {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+#btn-start {
+    background: #00e676;
+    color: #0f1923;
+}
+
+#btn-start:hover {
+    background: #00c853;
+}
+
+#btn-stop {
+    background: #ff5252;
+    color: #fff;
+}
+
+#btn-stop:hover {
+    background: #d32f2f;
+}
+
+/* ---- Stats Rows ---- */
+.stats-row {
+    display: flex;
+    gap: 16px;
+    padding: 20px 32px 0;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: #1a2733;
+    border-radius: 12px;
+    padding: 20px 24px;
+    flex: 1;
+    min-width: 140px;
+    text-align: center;
+    border: 1px solid #263544;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.card-number {
+    font-size: 36px;
+    font-weight: 700;
+    margin: 8px 0;
+}
+
+.card-label {
+    font-size: 14px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card-icon {
+    font-size: 28px;
+}
+
+/* Card colors */
+.card.total .card-number { color: #42a5f5; }
+.card.in .card-number    { color: #00e676; }
+.card.out .card-number   { color: #ff9100; }
+
+.card.type-card {
+    flex: 1;
+    min-width: 120px;
+}
+
+/* ---- Table ---- */
+.table-section {
+    padding: 24px 32px;
+}
+
+.table-section h2 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #1a2733;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+thead {
+    background: #263544;
+}
+
+th, td {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 12px;
+}
+
+tr {
+    border-bottom: 1px solid #263544;
+}
+
+tr:hover {
+    background: #1e2f3d;
+}
+
+.empty {
+    text-align: center;
+    color: #555;
+    padding: 32px !important;
+}
+
+/* ---- Badges ---- */
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.badge-car   { background: #1e88e5; color: #fff; }
+.badge-bus   { background: #8e24aa; color: #fff; }
+.badge-truck { background: #f4511e; color: #fff; }
+.badge-bike  { background: #00897b; color: #fff; }
+
+.badge-IN  { background: #00e676; color: #0f1923; }
+.badge-OUT { background: #ff9100; color: #0f1923; }
+
+/* ---- Footer ---- */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #444;
+    font-size: 13px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+    .stats-row {
+        padding: 12px 16px 0;
+    }
+    .card {
+        min-width: 100px;
+    }
+    .card-number {
+        font-size: 24px;
+    }
+    .table-section {
+        padding: 16px;
+    }
+}

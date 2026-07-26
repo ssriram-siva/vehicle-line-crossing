@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Line Crossing Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <div class="header-left">
+        <h1>&#128663; Vehicle Line Crossing Detection</h1>
+    </div>
+    <div class="header-right">
+        <span id="status" class="status-dot stopped"></span>
+        <span id="status-text">Stopped</span>
+        <button id="btn-start" onclick="startPipeline()">Start</button>
+        <button id="btn-stop" onclick="stopPipeline()">Stop</button>
+    </div>
+</header>
+
+<!-- Stats Cards -->
+<section class="stats-row">
+    <div class="card total">
+        <div class="card-number" id="total-count">0</div>
+        <div class="card-label">Total Vehicles</div>
+    </div>
+    <div class="card in">
+        <div class="card-number" id="in-count">0</div>
+        <div class="card-label">IN</div>
+    </div>
+    <div class="card out">
+        <div class="card-number" id="out-count">0</div>
+        <div class="card-label">OUT</div>
+    </div>
+</section>
+
+<!-- Vehicle Type Cards -->
+<section class="stats-row">
+    <div class="card type-card">
+        <div class="card-icon">&#128664;</div>
+        <div class="card-number" id="car-count">0</div>
+        <div class="card-label">Cars</div>
+    </div>
+    <div class="card type-card">
+        <div class="card-icon">&#128666;</div>
+        <div class="card-number" id="bus-count">0</div>
+        <div class="card-label">Buses</div>
+    </div>
+    <div class="card type-card">
+        <div class="card-icon">&#128667;</div>
+        <div class="card-number" id="truck-count">0</div>
+        <div class="card-label">Trucks</div>
+    </div>
+    <div class="card type-card">
+        <div class="card-icon">&#128665;</div>
+        <div class="card-number" id="bike-count">0</div>
+        <div class="card-label">Bikes</div>
+    </div>
+</section>
+
+<!-- Recent Events Table -->
+<section class="table-section">
+    <h2>Recent Events</h2>
+    <table id="events-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Vehicle</th>
+                <th>Type</th>
+                <th>Confidence</th>
+                <th>Direction</th>
+                <th>Time</th>
+            </tr>
+        </thead>
+        <tbody id="events-body">
+            <tr>
+                <td colspan="6" class="empty">No events recorded yet</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>Smart Vehicle Line Crossing Detection System v1.0.0</p>
+</footer>
+
+<script>
+    const API = "";
+
+    // Fetch stats from API
+    async function fetchStats() {
+        try {
+            const res = await fetch(API + "/api/stats");
+            const data = await res.json();
+
+            document.getElementById("total-count").textContent = data.total_events || 0;
+            document.getElementById("in-count").textContent = (data.by_direction && data.by_direction["IN"]) || 0;
+            document.getElementById("out-count").textContent = (data.by_direction && data.by_direction["OUT"]) || 0;
+            document.getElementById("car-count").textContent = (data.by_type && data.by_type["car"]) || 0;
+            document.getElementById("bus-count").textContent = (data.by_type && data.by_type["bus"]) || 0;
+            document.getElementById("truck-count").textContent = (data.by_type && data.by_type["truck"]) || 0;
+            document.getElementById("bike-count").textContent = (data.by_type && data.by_type["bike"]) || 0;
+        } catch (e) {
+            console.log("API not available yet");
+        }
+    }
+
+    // Fetch events from API
+    async function fetchEvents() {
+        try {
+            const res = await fetch(API + "/api/events?limit=20");
+            const data = await res.json();
+            const tbody = document.getElementById("events-body");
+
+            if (!data.events || data.events.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="empty">No events recorded yet</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = data.events.map(e => `
+                <tr>
+                    <td>${e.event_id}</td>
+                    <td>${e.vehicle_id}</td>
+                    <td><span class="badge badge-${e.vehicle_type}">${e.vehicle_type}</span></td>
+                    <td>${(e.confidence * 100).toFixed(1)}%</td>
+                    <td><span class="badge badge-${e.direction}">${e.direction}</span></td>
+                    <td>${e.timestamp}</td>
+                </tr>
+            `).join("");
+        } catch (e) {
+            console.log("API not available yet");
+        }
+    }
+
+    // Start pipeline
+    async function startPipeline() {
+        try {
+            await fetch(API + "/api/start", { method: "POST" });
+            document.getElementById("status").className = "status-dot running";
+            document.getElementById("status-text").textContent = "Running";
+        } catch (e) {
+            alert("Failed to start pipeline");
+        }
+    }
+
+    // Stop pipeline
+    async function stopPipeline() {
+        try {
+            await fetch(API + "/api/stop", { method: "POST" });
+            document.getElementById("status").className = "status-dot stopped";
+            document.getElementById("status-text").textContent = "Stopped";
+        } catch (e) {
+            alert("Failed to stop pipeline");
+        }
+    }
+
+    // Auto-refresh every 2 seconds
+    setInterval(() => {
+        fetchStats();
+        fetchEvents();
+    }, 2000);
+
+    // Initial load
+    fetchStats();
+    fetchEvents();
+</script>
+
+</body>
+</html>

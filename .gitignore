@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Database (keep structure, ignore data)
+database/*.db
+
+# Models (large files, download separately)
+models/*.pt
+models/*.onnx
+models/*.engine
+
+# Recordings & Screenshots (generated at runtime)
+recordings/*.mp4
+recordings/*.avi
+screenshots/*.png
+screenshots/*.jpg
+
+# Video input files
+videos/*.mp4
+videos/*.avi
+videos/*.mkv
+videos/*.mov
+
+# Logs
+logs/*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local

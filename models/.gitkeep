@@ -1,0 +1,5 @@
+# Models Directory
+
+Place your YOLOv8 model files here (e.g., `yolov8n.pt`).
+
+Models are auto-downloaded on first run by Ultralytics.
